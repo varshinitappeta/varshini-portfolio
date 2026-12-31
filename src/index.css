@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lilac: #e6d6f5;
+  --color-lavender: #f1e8fa;
+  --color-butter: #fff0b3;
+  --color-butter-deep: #f5df86;
+  --color-cream: #fff9f0;
+  --color-plum: #42205f;
+  --color-plum-soft: #5c377d;
+  --color-plum-muted: #6f5388;
+  --color-plum-tint: #f7f2fc;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-soft: 0 18px 48px -20px rgba(66, 32, 95, 0.14), 0 4px 16px -8px rgba(66, 32, 95, 0.08);
+  --shadow-card: 0 10px 30px -12px rgba(66, 32, 95, 0.12), 0 2px 8px -4px rgba(66, 32, 95, 0.06);
+  --shadow-float: 0 24px 60px -24px rgba(66, 32, 95, 0.22);
+  --shadow-butter: 0 10px 24px -10px rgba(173, 134, 30, 0.35), 0 2px 6px rgba(66, 32, 95, 0.08);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    color: var(--color-plum);
+    background-color: var(--color-cream);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature Lilac + Cream atmosphere */
+.bg-portfolio-canvas {
+  background:
+    radial-gradient(ellipse 72% 62% at 8% 12%, rgba(230, 214, 245, 0.92) 0%, rgba(241, 232, 250, 0.45) 45%, transparent 72%),
+    radial-gradient(ellipse 56% 52% at 92% 88%, rgba(255, 240, 179, 0.58) 0%, rgba(255, 249, 240, 0.32) 48%, transparent 76%),
+    radial-gradient(ellipse 46% 42% at 85% 15%, rgba(230, 214, 245, 0.5) 0%, transparent 68%),
+    linear-gradient(135deg, #f1e8fa 0%, #fff9f0 48%, #f6eefc 100%);
+}
+
+/* Delicate editorial dot grid overlay */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(66, 32, 95, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Glass surface */
+.surface-glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-cream {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 249, 240, 0.92) 100%);
+  border: 1px solid rgba(66, 32, 95, 0.08);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-lilac {
+  background: linear-gradient(145deg, rgba(241, 232, 250, 0.92) 0%, rgba(230, 214, 245, 0.72) 100%);
+  border: 1px solid rgba(66, 32, 95, 0.1);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-butter {
+  background: linear-gradient(135deg, #fff0b3 0%, #fae38a 100%);
+  color: #42205f;
+  border: 1px solid rgba(66, 32, 95, 0.12);
+  box-shadow: var(--shadow-butter);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 220ms ease;
+}
+
+.btn-butter:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+  box-shadow: 0 14px 28px -10px rgba(173, 134, 30, 0.42), 0 4px 10px rgba(66, 32, 95, 0.1);
+}
+
+.btn-butter:active {
+  transform: translateY(0);
+}
+
+.btn-plum-outline {
+  background: rgba(255, 255, 255, 0.75);
+  color: #42205f;
+  border: 1px solid rgba(66, 32, 95, 0.22);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.btn-plum-outline:hover {
+  background: #f1e8fa;
+  border-color: rgba(66, 32, 95, 0.45);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-plum-outline:active {
+  transform: translateY(0);
+}
+
+/* Custom subtle inner scrollbar for small screens / overflow safety */
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(66, 32, 95, 0.22) transparent;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(66, 32, 95, 0.18);
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(66, 32, 95, 0.32);
+}
+
+/* Keyframes */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(2deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes drift-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 240, 179, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 240, 179, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 7.5s ease-in-out infinite;
+}
+
+.animate-drift-gentle {
+  animation: drift-gentle 11s ease-in-out infinite;
+}
+
+.slide-active .reveal-1 {
+  animation: reveal-up 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.slide-active .reveal-2 {
+  animation: reveal-up 560ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.slide-active .reveal-3 {
+  animation: reveal-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+.slide-active .reveal-4 {
+  animation: reveal-up 640ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+.modal-enter {
+  animation: reveal-fade 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pulse-dot {
+  animation: pulse-ring 2.6s ease-in-out infinite;
+}
+
+/* Honor reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-drift-gentle,
+  .pulse-dot,
+  .slide-active .reveal-1,
+  .slide-active .reveal-2,
+  .slide-active .reveal-3,
+  .slide-active .reveal-4,
+  .modal-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
